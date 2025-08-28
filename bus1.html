@@ -1,0 +1,456 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cameroon Bus Services</title>
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: Arial, Helvetica, sans-serif;
+        }
+        
+        body {
+            background-color: #ffffff;
+            color: #333;
+            line-height: 1.6;
+        }
+        
+        header {
+            background-color: rgb(8, 170, 234);
+            color: white;
+            padding: 1rem 0;
+            text-align: center;
+            box-shadow: 2px 2px 5px rgba(0,0,0,0.1);
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+        .container h1{
+            font-size: 50px;
+        }
+        
+        .search-section {
+            background-color: white;
+            padding: 20px;
+            border-radius: 8px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            margin-bottom: 30px;
+        }
+        
+        .search-form {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 15px;
+        }
+        
+        .form-group {
+            flex: 1;
+            min-width: 200px;
+        }
+        
+        label {
+            display: block;
+            margin-bottom: 5px;
+            font-weight: 600;
+        }
+        
+        select, input, button {
+            width: 100%;
+            padding: 10px;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+            font-size: 16px;
+        }
+        
+        button {
+            background-color: rgb(8, 170, 234);
+            color: white;
+            border: none;
+            cursor: pointer;
+            font-weight: 600;
+            transition: background-color 0.3s;
+            align-self: flex-end;
+            height: 42px;
+        }
+        
+        button:hover {
+            color: rgb(8, 170, 234);
+            background-color: #ffffff;
+            border: solid 2px rgb(8, 170, 234);
+        }
+        
+        .results-section h2 {
+            margin-bottom: 20px;
+            color: rgb(8, 170, 234);
+        }
+        
+        .bus-list {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 20px;
+        }
+        
+        .bus-card {
+            background-color: white;
+            border-radius: 8px;
+            padding: 20px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            transition: transform 0.3s;
+        }
+        
+        .bus-card:hover {
+            transform: translateY(-5px);
+        }
+        
+        .bus-agency {
+            font-size: 18px;
+            font-weight: 600;
+            color: rgb(8, 170, 234);
+            margin-bottom: 10px;
+        }
+        
+        .bus-route {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 15px;
+            padding-bottom: 15px;
+            border-bottom: 1px dashed #ddd;
+        }
+        
+        .departure, .arrival {
+            text-align: center;
+        }
+        
+        .time {
+            font-size: 20px;
+            font-weight: 600;
+            color: rgb(8, 170, 234);
+        }
+        
+        .location {
+            font-size: 16px;
+            font-weight: 600;
+        }
+        
+        .bus-details {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 10px;
+        }
+        
+        .detail {
+            text-align: center;
+        }
+        
+        .detail-label {
+            font-size: 12px;
+            color: #666;
+        }
+        
+        .detail-value {
+            font-weight: 600;
+        }
+        
+        footer {
+            text-align: center;
+            padding: 0px;
+            margin-top: 60px;
+            background-color: rgb(8, 170, 234);
+            color: white;
+        }
+        
+        .no-results {
+            text-align: center;
+            padding: 40px;
+            background-color: white;
+            border-radius: 8px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+        
+        @media (max-width: 768px) {
+            .search-form {
+                flex-direction: column;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="container">
+            <h1>Easy Transport</h1>
+            <p>Find bus schedules across Cameroon</p>
+        </div>
+    </header>
+    
+    <main class="container">
+        <section class="search-section">
+            <h2>Search for Buses</h2>
+            <form class="search-form" id="searchForm">
+                <div class="form-group">
+                    <label for="from">From</label>
+                    <select id="from" required>
+                        <option value="">Select departure</option>
+                        <option value="BUEA">Buea</option>
+                        <option value="DOUALA">Douala</option>
+                        <option value="BAMENDA">Bamenda</option>
+                        <option value="YAOUNDE">Yaoundé</option>
+                        <option value="BAFOUSSAM">Bafoussam</option>
+                        <option value="KUMBA">Kumba</option>
+                        <option value="LIMBE">Limbe</option>
+                        <option value="DSCHANG">Dschang</option>
+                        <option value="MUTENGENE">Mutengene</option>
+                        <option value="KRIBI">Kribi</option>
+                        <option value="EDEA">Edea</option>
+                        <option value="NKONGSAMBE">Nkongsambe</option>
+                        <option value="MELONG">Melong</option>
+                        <option value="BAFANG">Bafang</option>
+                        <option value="TIBATI">Tibati</option>
+                        <option value="BAFIA">Bafia</option>
+                        <option value="SAA">Saa</option>
+                        <option value="MBANJOCK">Mbanjock</option>
+                        <option value="YOKO">Yoko</option>
+                        <option value="NTUI">Ntui</option>
+                        <option value="LOUM">Loum</option>
+                    </select>
+                </div>
+                
+                <div class="form-group">
+                    <label for="to">To</label>
+                    <select id="to" required>
+                        <option value="">Select destination</option>
+                        <option value="BUEA">Buea</option>
+                        <option value="DOUALA">Douala</option>
+                        <option value="BAMENDA">Bamenda</option>
+                        <option value="YAOUNDE">Yaoundé</option>
+                        <option value="BAFOUSSAM">Bafoussam</option>
+                        <option value="KUMBA">Kumba</option>
+                        <option value="LIMBE">Limbe</option>
+                        <option value="DSCHANG">Dschang</option>
+                        <option value="MUTENGENE">Mutengene</option>
+                        <option value="KRIBI">Kribi</option>
+                        <option value="EDEA">Edea</option>
+                        <option value="NKONGSAMBE">Nkongsambe</option>
+                        <option value="MELONG">Melong</option>
+                        <option value="BAFANG">Bafang</option>
+                        <option value="TIBATI">Tibati</option>
+                        <option value="BAFIA">Bafia</option>
+                        <option value="SAA">Saa</option>
+                        <option value="MBANJOCK">Mbanjock</option>
+                        <option value="YOKO">Yoko</option>
+                        <option value="NTUI">Ntui</option>
+                        <option value="LOUM">Loum</option>
+                    </select>
+                </div>
+                
+                <div class="form-group">
+                    <label for="agency">Agency (Optional)</label>
+                    <select id="agency">
+                        <option value="">Any Agency</option>
+                        <option value="MOGAMOH">Mogamoh</option>
+                        <option value="AFRICON">Africon</option>
+                        <option value="ROYAL">Royal</option>
+                        <option value="FAVOUR">Favour</option>
+                        <option value="GENERAL">General</option>
+                        <option value="SOLIDARITE">Solidarité</option>
+                        <option value="LEADER">Leader</option>
+                        <option value="MUSANGO">Musango</option>
+                        <option value="CHARTER">Charter</option>
+                        <option value="MARYLAND">Maryland</option>
+                        <option value="GLOBAL">Global</option>
+                        <option value="TRANSCAM">Transcam</option>
+                        <option value="AMOUMEZAM">Amoumezam</option>
+                        <option value="MONDIAL">Mondial</option>
+                        <option value="VATICAN">Vatican</option>
+                        <option value="NSO BOYS">Nso Boys</option>
+                    </select>
+                </div>
+                
+                <div class="form-group">
+                    <button type="submit">Search Buses</button>
+                </div>
+            </form>
+        </section>
+        
+        <section class="results-section" id="resultsSection">
+            <h2>Available Buses</h2>
+            <div class="bus-list" id="busList">
+            </div>
+            <div class="no-results" id="noResults" style="display: none;">
+                <h3>No buses found for your search criteria</h3>
+                <p>Please try different departure/destination locations or check back later.</p>
+            </div>
+        </section>
+    </main>
+    
+    <footer>
+        <div class="container">
+            <p>&copy; 2025 Easy Transport. All rights reserved.</p>
+            <p>Contact: info@easytransport.com | Phone: (+237) 651-043-914</p>
+        </div>
+    </footer>
+    
+    <script>
+        const busData = [
+            { agency: "MOGAMOH", route: "BUEA-DOUALA", price: "1500FRS", departureTime: "06:00" },
+            { agency: "MOGAMOH", route: "BUEA-BAMENDA", price: "7000FRS", departureTime: "07:30" },
+            { agency: "MOGAMOH", route: "BUEA-BAFOUSSAM", price: "4500FRS", departureTime: "08:15" },
+            { agency: "MOGAMOH", route: "BAMENDA-YAOUNDE", price: "7000FRS", departureTime: "05:00" },
+            { agency: "MOGAMOH", route: "BAMENDA-DOUALA", price: "6000FRS", departureTime: "06:30" },
+            { agency: "MOGAMOH", route: "KUMBA-BAMENDA", price: "7000FRS", departureTime: "07:45" },
+            { agency: "MOGAMOH", route: "MUTENGENE-BAMENDA", price: "7000FRS", departureTime: "08:00" },
+            { agency: "MOGAMOH", route: "LIMBE-BAMENDA", price: "7000FRS", departureTime: "06:30" },
+            { agency: "MOGAMOH", route: "DSCHANG-BAMENDA", price: "4000FRS", departureTime: "09:00" },
+            { agency: "AFRICON", route: "BUEA-DOUALA", price: "3000FRS", departureTime: "07:00" },
+            { agency: "AFRICON", route: "BUEA-YAOUNDE", price: "8000FRS", departureTime: "06:00" },
+            { agency: "AFRICON", route: "DOUALA-YAOUNDE", price: "7000FRS", departureTime: "05:30" },
+            { agency: "ROYAL", route: "BAFIA-YAOUNDE", price: "1500FRS", departureTime: "08:00" },
+            { agency: "ROYAL", route: "SAA-YAOUNDE", price: "1500FRS", departureTime: "08:30" },
+            { agency: "ROYAL", route: "MBANJOCK-YAOUNDE", price: "4000FRS", departureTime: "07:15" },
+            { agency: "FAVOUR", route: "YAOUNDE-KRIBI", price: "5000FRS", departureTime: "06:45" },
+            { agency: "FAVOUR", route: "BUEA-BAMENDA", price: "7000FRS", departureTime: "07:30" },
+            { agency: "FAVOUR", route: "KUMBA-BAMENDA", price: "7000FRS", departureTime: "08:00" },
+            { agency: "FAVOUR", route: "LIMBE-BAMENDA", price: "7000FRS", departureTime: "06:15" },
+            { agency: "FAVOUR", route: "BUEA-YAOUNDE", price: "7000FRS", departureTime: "05:30" },
+            { agency: "FAVOUR", route: "BUEA-BAFOUSSAM", price: "4000FRS", departureTime: "08:45" },
+            { agency: "FAVOUR", route: "BUEA-DSCHANG", price: "5000FRS", departureTime: "09:30" },
+            { agency: "FAVOUR", route: "DOUALA-BAMENDA", price: "6000FRS", departureTime: "06:00" },
+            { agency: "FAVOUR", route: "DOUALA-YAOUNDE", price: "4000FRS", departureTime: "05:00" },
+            { agency: "FAVOUR", route: "DOUALA-DSCHANG", price: "4000FRS", departureTime: "07:30" },
+            { agency: "FAVOUR", route: "DOUALA-BAFOUSSAM", price: "3500FRS", departureTime: "08:15" },
+            { agency: "GENERAL", route: "DOUALA-YAOUNDE", price: "4000FRS/7000FRS", departureTime: "05:00" },
+            { agency: "GENERAL", route: "DOUALA-DSCHANG", price: "4000FRS/7000FRS", departureTime: "06:30" },
+            { agency: "GENERAL", route: "DOUALA-BAFOUSSAM", price: "3500FRS/7000FRS", departureTime: "07:45" },
+            { agency: "GENERAL", route: "BAFOUSAM-YAOUNDE", price: "5000FRS/7000FRS", departureTime: "06:00" },
+            { agency: "GENERAL", route: "BAFOUSAM-DSCHANG", price: "2000/3500FRS", departureTime: "08:30" },
+            { agency: "SOLIDARITE", route: "TIBATI-YAOUNDE", price: "5000FRS", departureTime: "05:30" },
+            { agency: "SOLIDARITE", route: "BAFIA-YAOUNDE", price: "1500FRS", departureTime: "07:00" },
+            { agency: "SOLIDARITE", route: "MBANJOCK-YAOUNDE", price: "4000FRS", departureTime: "07:45" },
+            { agency: "SOLIDARITE", route: "YOKO-YAOUNDE", price: "10000FRS", departureTime: "06:15" },
+            { agency: "SOLIDARITE", route: "YAOUNDE-NTUI", price: "1300FRS", departureTime: "08:00" },
+            { agency: "LEADER", route: "NTUI-YAOUNDE", price: "1300FRS", departureTime: "07:30" },
+            { agency: "LEADER", route: "YAOUNDE-BAFIA", price: "1500FRS", departureTime: "08:15" },
+            { agency: "LEADER", route: "YAOUNDE-YOKO", price: "10000FRS", departureTime: "06:45" },
+            { agency: "LEADER", route: "YAOUNDE-SAA", price: "1500FRS", departureTime: "07:00" },
+            { agency: "LEADER", route: "YAOUNDE-TIBATI", price: "5000FRS", departureTime: "05:45" },
+            { agency: "MUSANGO", route: "BUEA-YAOUNDE", price: "5000FRS", departureTime: "06:30" },
+            { agency: "MUSANGO", route: "DOUALA-YAOUNDE", price: "4000FRS", departureTime: "05:15" },
+            { agency: "MUSANGO", route: "BUEA-BAMENDA", price: "7000FRS", departureTime: "07:00" },
+            { agency: "MUSANGO", route: "MUTENGENE-BAMENDA", price: "7000FRS", departureTime: "07:30" },
+            { agency: "MUSANGO", route: "LIMBE-BAMENDA", price: "7000FRS", departureTime: "06:45" },
+            { agency: "MUSANGO", route: "LIMBE-YAOUNDE", price: "5000FRS", departureTime: "06:00" },
+            { agency: "MUSANGO", route: "DOUALA-BAFOUSSAM", price: "3500FRS", departureTime: "08:30" },
+            { agency: "CHARTER", route: "NKONGSAMBE-YAOUNDE", price: "5500FRS/7000FRS", departureTime: "05:30" },
+            { agency: "CHARTER", route: "MELONG-YAOUNDE", price: "5500FRS/7000FRS", departureTime: "06:15" },
+            { agency: "CHARTER", route: "BAFANG-YAOUNDE", price: "5000FRS/6500FRS", departureTime: "07:00" },
+            { agency: "CHARTER", route: "BAFOUSSAM-YAOUNDE", price: "4500FRS/6000FRS", departureTime: "06:45" },
+            { agency: "MARYLAND", route: "NKONGSAMBE-YAOUNDE", price: "5500FRS/7000FRS", departureTime: "05:45" },
+            { agency: "MARYLAND", route: "MELONG-YAOUNDE", price: "5500FRS/7000FRS", departureTime: "06:30" },
+            { agency: "MARYLAND", route: "BAFANG-YAOUNDE", price: "5000FRS/6500FRS", departureTime: "07:15" },
+            { agency: "MARYLAND", route: "BAFOUSSAM-YAOUNDE", price: "4500FRS/6000FRS", departureTime: "07:45" },
+            { agency: "GLOBAL", route: "DOUALA-YAOUNDE", price: "4000FRS/7000FRS", departureTime: "05:00" },
+            { agency: "GLOBAL", route: "BAFOUSSAM-YAOUNDE", price: "4500FRS/6000FRS", departureTime: "06:30" },
+            { agency: "GLOBAL", route: "EDEA-YAOUNDE", price: "3500FRS/5500FRS", departureTime: "07:15" },
+            { agency: "GLOBAL", route: "BAFOUSSAM-DOUALA", price: "3500FRS/5500FRS", departureTime: "08:00" },
+            { agency: "TRANSCAM", route: "KRIBI-DOUALA", price: "3500FRS", departureTime: "06:45" },
+            { agency: "TRANSCAM", route: "DOUALA-YAOUNDE", price: "4000FRS", departureTime: "05:30" },
+            { agency: "TRANSCAM", route: "YAOUNDE-KRIBI", price: "5000FRS", departureTime: "07:00" },
+            { agency: "TRANSCAM", route: "EDEA-YAOUNDE", price: "3500FRS", departureTime: "08:15" },
+            { agency: "TRANSCAM", route: "KRIBI-EDEA", price: "2500FRS", departureTime: "09:00" },
+            { agency: "AMOUMEZAM", route: "DOUALA-BAMENDA", price: "6000FRS", departureTime: "06:00" },
+            { agency: "AMOUMEZAM", route: "YAOUNDE-BAMENDA", price: "7000FRS", departureTime: "05:45" },
+            { agency: "AMOUMEZAM", route: "BAFOUSSAM-YAOUNDE", price: "4500FRS", departureTime: "07:30" },
+            { agency: "AMOUMEZAM", route: "DSCHANG-YAOUNDE", price: "5500FRS", departureTime: "08:00" },
+            { agency: "MONDIAL", route: "KUMBA-BAMENDA", price: "7000FRS", departureTime: "07:15" },
+            { agency: "MONDIAL", route: "KUMBA-BUEA", price: "2500FRS", departureTime: "08:30" },
+            { agency: "MONDIAL", route: "DOUALA-BUEA", price: "1500FRS", departureTime: "06:45" },
+            { agency: "MONDIAL", route: "BUEA-LOUM", price: "4000FRS", departureTime: "09:00" },
+            { agency: "MONDIAL", route: "LOUM-BAMENDA", price: "5000FRS", departureTime: "07:45" },
+            { agency: "MONDIAL", route: "DOUALA-BAMENDA", price: "6000FRS", departureTime: "06:30" },
+            { agency: "MONDIAL", route: "YAOUNDE-DOUALA", price: "4000FRS", departureTime: "05:15" },
+            { agency: "VATICAN", route: "YAOUNDE-BAFOUSSAM", price: "4500FRS", departureTime: "06:00" },
+            { agency: "VATICAN", route: "BUEA-BAMENDA", price: "7000FRS", departureTime: "07:30" },
+            { agency: "VATICAN", route: "DOUALA-BAFOUSSAM", price: "3500FRS", departureTime: "08:15" },
+            { agency: "VATICAN", route: "YAOUNDE-BAMENDA", price: "7000FRS", departureTime: "06:45" },
+            { agency: "VATICAN", route: "DOUALA-BAMENDA", price: "6000FRS", departureTime: "07:00" },
+            { agency: "VATICAN", route: "DOUALA-YAOUNDE", price: "4000FRS", departureTime: "05:30" },
+            { agency: "VATICAN", route: "MUTENGENE-BAMENDA", price: "7000FRS", departureTime: "08:00" },
+            { agency: "VATICAN", route: "LIMBE-BAMENDA", price: "7000FRS", departureTime: "07:15" },
+            { agency: "NSO BOYS", route: "DOUALA-BAMENDA", price: "6000FRS", departureTime: "06:30" },
+            { agency: "NSO BOYS", route: "YAOUNDE-BAMENDA", price: "7000FRS", departureTime: "05:45" },
+            { agency: "NSO BOYS", route: "BAFOUSSAM-YAOUNDE", price: "4500FRS", departureTime: "07:30" },
+            { agency: "NSO BOYS", route: "MUTENGENE-BAMENDA", price: "7000FRS", departureTime: "08:15" },
+            { agency: "NSO BOYS", route: "LIMBE-BAMENDA", price: "7000FRS", departureTime: "07:00" },
+            { agency: "NSO BOYS", route: "BUEA-BAMENDA", price: "7000FRS", departureTime: "06:45" }
+        ];
+
+        // Form submission handler
+        document.getElementById('searchForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            const from = document.getElementById('from').value;
+            const to = document.getElementById('to').value;
+            const agency = document.getElementById('agency').value;
+            
+            // Filter buses based on search criteria
+            const filteredBuses = busData.filter(bus => {
+                const [departure, destination] = bus.route.split('-');
+                const matchesRoute = departure === from && destination === to;
+                const matchesAgency = !agency || bus.agency === agency;
+                return matchesRoute && matchesAgency;
+            });
+            
+            displayResults(filteredBuses);
+        });
+        
+        function displayResults(buses) {
+            const busList = document.getElementById('busList');
+            const noResults = document.getElementById('noResults');
+            
+            // Clear previous results
+            busList.innerHTML = '';
+            
+            if (buses.length === 0) {
+                noResults.style.display = 'block';
+                return;
+            }
+            
+            noResults.style.display = 'none';
+            
+            buses.sort((a, b) => a.departureTime.localeCompare(b.departureTime));
+            
+            buses.forEach(bus => {
+                const [departure, destination] = bus.route.split('-');
+                
+                const card = document.createElement('div');
+                card.className = 'bus-card';
+                card.innerHTML = `
+                    <div class="bus-agency">${bus.agency}</div>
+                    <div class="bus-route">
+                        <div class="departure">
+                            <div class="time">${bus.departureTime}</div>
+                            <div class="location">${departure}</div>
+                        </div>
+                        <div class="arrival">
+                            <div class="location">${destination}</div>
+                        </div>
+                    </div>
+                    <div class="bus-details">
+                        <div class="detail">
+                            <div class="detail-label">Price</div>
+                            <div class="detail-value">${bus.price}</div>
+                        </div>
+                    </div>
+                `;
+                
+                busList.appendChild(card);
+            });
+        }
+    </script>
+</body>
+</html>
